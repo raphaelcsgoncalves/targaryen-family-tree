@@ -1,12 +1,19 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { TargaryenService } from './services/targaryen.service';
+import { Person } from './models/person.model';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
+  styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'targaryen-family-tree';
+  family: Person[] = [];
+
+  constructor(private targaryenService: TargaryenService) {
+    this.family = this.targaryenService.getFamily();
+  }
 }
